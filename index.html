@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadoop Master Class Lab</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --warning: #e67e22;
+            --danger: #e74c3c;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Navigation */
+        .tabs {
+            display: flex;
+            background: #eee;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            background: #eee;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--accent);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        /* Content */
+        .content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.4s;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* Troubleshooting Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .error-tag {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #dcdcdc;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 10px 0;
+            border-left: 5px solid var(--accent);
+        }
+
+        .quiz-container {
+            background: #f1f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #d1e9ff;
+        }
+
+        .btn-check {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Professional Footer Styling */
+        footer {
+            background: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 5px solid var(--accent);
+        }
+        .footer-content h3 {
+            color: white;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .footer-content p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Hadoop Deployment Virtual Lab</h1>
+            <p>A Comprehensive Student Guide to Distributed Computing</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('theory')">1. Architecture</button>
+            <button class="tab-btn" onclick="showTab('steps')">2. Setup Guide</button>
+            <button class="tab-btn" onclick="showTab('terminal')">3. Execution</button>
+            <button class="tab-btn" onclick="showTab('trouble')">4. Troubleshooting</button>
+            <button class="tab-btn" onclick="showTab('quiz')">5. Lab Quiz</button>
+            <button class="tab-btn" onclick="showTab('sim')">6. Live Simulator</button>
+        </div>
+
+        <div id="theory" class="content active">
+            <h2>1. Introduction to Hadoop Cluster Deployment</h2>
+            <p>
+                In <strong>Practical #5</strong>, we focus on deploying a Hadoop cluster to handle <strong>massive web
+                    log data</strong>.
+                Traditional databases struggle with "Big Data" due to limited storage and sequential processing. Hadoop
+                solves
+                this by using distributed storage and parallel processing.
+            </p>
+
+            <hr>
+
+            <h3>2. What is Hadoop?</h3>
+            <p>
+                Apache Hadoop is an open-source framework that allows for the distributed processing of large data sets
+                across
+                clusters of computers using simple programming models. It is designed to scale up from single servers to
+                thousands of machines, each offering local computation and storage.
+            </p>
+
+            <h3>3. The Core Pillars of Hadoop</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                <div
+                    style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                    <h4>HDFS (The Heart)</h4>
+                    <p><strong>Hadoop Distributed File System</strong> handles storage. It breaks data into
+                        <strong>Blocks</strong> (default 128MB) and replicates them across multiple nodes to ensure that
+                        if one machine fails, data isn't lost.
+                    </p>
+                </div>
+                <div
+                    style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                    <h4>YARN (The Brain)</h4>
+                    <p><strong>Yet Another Resource Negotiator</strong> is the cluster management layer. It schedules
+                        jobs and allocates system resources (CPU/RAM) to various applications running on the cluster.
+                    </p>
+                </div>
+                <div
+                    style="flex: 1; min-width: 250px; background: #fdfdfd; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                    <h4>MapReduce (The Engine)</h4>
+                    <p>The software framework for easily writing applications which process vast amounts of data
+                        in-parallel on large clusters of commodity hardware in a reliable, fault-tolerant manner.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">4. Assignment Objective: Analyzing Web Logs</h3>
+            <p>
+                For this practical, you aren't just installing software; you are building a platform to analyze
+                <strong>Web Log Data</strong>.
+                Web logs contain every click, request, and error from a website.
+            </p>
+            <ul>
+                <li><strong>The Goal:</strong> Deploy an operational Hadoop Cluster (using AWS EMR as per your
+                    syllabus).</li>
+                <li><strong>Input:</strong> Massive raw weblog datasets.</li>
+                <li><strong>Outcome:</strong> A system capable of running analytics to find "Peak Traffic Hours" or "Top
+                    Visited URLs."</li>
+            </ul>
+
+            <div class="quiz-container" style="border-left: 5px solid var(--accent); background: #eef7ff;">
+                <strong>💡 Key Concept: Fault Tolerance</strong><br>
+                Hadoop assumes hardware will fail. By default, it creates <strong>3 copies</strong> of every data block.
+                If a DataNode crashes, the NameNode detects the failure and directs traffic to the other two replicas.
+            </div>
+        </div>
+
+        <div id="steps" class="content">
+            <h2>Hadoop Deployment Pathways</h2>
+            <p>Choose your deployment method based on your environment. Both methods result in a functional Hadoop
+                cluster for log analysis.</p>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+                <div
+                    style="flex: 1; min-width: 300px; border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #fff;">
+                    <h3 style="color: var(--accent);">Option A: Local VirtualBox Setup</h3>
+                    <p><em>Best for understanding the OS-level configuration.</em></p>
+                    <ol>
+                        <li><strong>Install VirtualBox & Ubuntu:</strong> Create a VM with at least 4GB RAM and 20GB
+                            HDD.</li>
+                        <li><strong>Network Setup:</strong> Set Network Adapter to "Bridged" to allow SSH access.</li>
+                        <li><strong>Java Installation:</strong>
+                            <div class="code-block">sudo apt update && sudo apt install openjdk-8-jdk</div>
+                        </li>
+                        <li><strong>SSH Keygen:</strong> Create a password-less login so Hadoop can manage nodes:
+                            <div class="code-block">ssh-keygen -t rsa -P "" && cat ~/.ssh/id_rsa.pub >>
+                                ~/.ssh/authorized_keys</div>
+                        </li>
+                        <li><strong>Download Hadoop:</strong> Extract the <code>.tar.gz</code> file to
+                            <code>/usr/local/hadoop</code>.
+                        </li>
+                        <li><strong>Environment Variables:</strong> Add paths to your <code>.bashrc</code> file.</li>
+                    </ol>
+                </div>
+
+                <div
+                    style="flex: 1; min-width: 300px; border: 1px solid #34495e; padding: 20px; border-radius: 8px; background: #f4f4f4;">
+                    <h3 style="color: #2c3e50;">Option B: AWS EMR Deployment</h3>
+                    <p><em>Best for enterprise-scale "Big Data" log analysis.</em></p>
+                    <ol>
+                        <li><strong>AWS Console:</strong> Log in and navigate to <strong>EMR (Elastic
+                                MapReduce)</strong>.</li>
+                        <li><strong>Create Cluster:</strong>
+                            <ul>
+                                <li><strong>Release:</strong> emr-6.x (includes Hadoop 3).</li>
+                                <li><strong>Applications:</strong> Select "Hadoop" and "Spark".</li>
+                            </ul>
+                        </li>
+                        <li><strong>Instance Type:</strong> Choose <code>m5.xlarge</code> (1 Master, 2 Core nodes).</li>
+                        <li><strong>Security:</strong> Select an EC2 Key Pair to allow SSH access later.</li>
+                        <li><strong>Provisioning:</strong> Wait 5-10 minutes until the status turns
+                            <strong>"Waiting"</strong>.
+                        </li>
+                        <li><strong>S3 Integration:</strong> Upload your web log dataset to an <strong>S3
+                                Bucket</strong> for processing.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="quiz-container" style="margin-top: 30px; border-left: 5px solid var(--warning);">
+                <strong>⚠️ Crucial Difference:</strong><br>
+                In <strong>Local Setup</strong>, you are responsible for formatting the NameNode
+                (<code>hdfs namenode -format</code>). In <strong>AWS EMR</strong>, the cluster is pre-formatted and
+                ready for job submission the moment it starts!
+            </div>
+        </div>
+
+        <div id="terminal" class="content">
+            <h2>Lab Execution: Step-by-Step</h2>
+            <p>Follow these steps to initialize your cluster and run the Web Log analysis.</p>
+
+            <div class="step">
+                <h3>Step 1: Environment Verification</h3>
+                <p>Before starting Hadoop, verify that the Java Runtime Environment (JRE) is correctly installed and
+                    accessible.</p>
+                <div class="code-block">java -version</div>
+                <img src="Fig-1-Java Runtime Environment successfully installed.png" alt="Java Check"
+                    style="width:100%; border-radius:8px; margin:10px 0; border:1px solid #ccc;">
+            </div>
+
+            <div class="step">
+                <h3>Step 2: Initialize HDFS (Formatting)</h3>
+                <p>The NameNode must be formatted to create the directory structure for the distributed file system.
+                    <em>Note: Only run this once.</em>
+                </p>
+                <div class="code-block">hdfs namenode -format</div>
+                <img src="Storage directory..has been successfully formatted.png" alt="HDFS Format"
+                    style="width:100%; border-radius:8px; margin:10px 0; border:1px solid #ccc;">
+                <p><small style="color:green;">✔ Look for the message: "Storage directory... has been successfully
+                        formatted."</small></p>
+            </div>
+
+            <div class="step">
+                <h3>Step 3: Start Services & Verify Daemons</h3>
+                <p>Start the NameNode and DataNode services, then use the <code>jps</code> tool to confirm they are
+                    active.</p>
+                <div class="code-block">
+                    sbin/start-dfs.sh<br>
+                    jps
+                </div>
+                <img src="NameNode & DataNode jps.png" alt="JPS Output"
+                    style="width:100%; border-radius:8px; margin:10px 0; border:1px solid #ccc;">
+                <p><strong>Required Processes:</strong> NameNode, DataNode, SecondaryNameNode, and Jps.</p>
+            </div>
+
+            <div class="step">
+                <h3>Step 4: MapReduce Log Analysis Output</h3>
+                <p>Once the cluster is running, we submit our Web Log dataset for processing. Below is the final output
+                    of the word frequency count from the Apache logs.</p>
+                <div class="code-block">hadoop jar mapreduce-example.jar wordcount /input /output</div>
+                <img src="Final MapReduce output showing the processed word count of the apache logs.png"
+                    alt="MapReduce Output" style="width:100%; border-radius:8px; margin:10px 0; border:1px solid #ccc;">
+                <p>This shows the successfully processed logs, categorized by browser types, IP addresses, or request
+                    codes.</p>
+            </div>
+        </div>
+
+        <div id="trouble" class="content">
+            <h2>Common Deployment Hurdles</h2>
+            <p>Hadoop is sensitive to environment settings. Below are the exact issues faced during this lab and how to
+                resolve them.</p>
+
+            <div class="step"
+                style="border-left: 5px solid var(--danger); background: #fff5f5; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: var(--danger);">🛑 Error: "JAVA_HOME is not set"</h3>
+                <p><strong>The Symptom:</strong> You run <code>start-dfs.sh</code> and see <em>"Error: JAVA_HOME is not
+                        set and could not be found."</em> even though Java is installed.</p>
+                <p><strong>The Fix:</strong> Hadoop doesn't always "see" your system Java. You must manually hardcode it
+                    in the Hadoop configuration.</p>
+                <div class="code-block">
+                    # Edit this file:<br>
+                    nano etc/hadoop/hadoop-env.sh<br><br>
+                    # Add this line (use your actual path):<br>
+                    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+                </div>
+            </div>
+
+            <div class="step"
+                style="border-left: 5px solid var(--warning); background: #fffaf0; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: var(--warning);">⚠️ Error: "jps" or "hdfs" command not found</h3>
+                <p><strong>The Symptom:</strong> You type <code>jps</code> and Linux says <em>"Command not found."</em>
+                </p>
+                <p><strong>The Fix:</strong> The system doesn't know where the Hadoop/Java binaries are located. You
+                    need to update your <code>.bashrc</code> file.</p>
+                <div class="code-block">
+                    nano ~/.bashrc<br><br>
+                    # Add these at the end:<br>
+                    export HADOOP_HOME=/home/vboxuser/hadoop-3.3.6<br>
+                    export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+                </div>
+                <p><em>Don't forget to run <code>source ~/.bashrc</code> after saving!</em></p>
+            </div>
+
+            <div class="step"
+                style="border-left: 5px solid #666; background: #f8f9fa; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: #333;">❓ Issue: JPS shows everything except NameNode</h3>
+                <p><strong>The Symptom:</strong> You run <code>jps</code> and see DataNode and NodeManager, but
+                    <strong>NameNode</strong> is missing.
+                </p>
+                <p><strong>The Fix:</strong> This usually means the NameNode directory is corrupted or wasn't formatted.
+                    Use the "Nuclear Option":</p>
+                <ol>
+                    <li>Stop all services: <code>stop-all.sh</code></li>
+                    <li>Delete the temporary data: <code>rm -rf /tmp/hadoop-*</code></li>
+                    <li>Re-format: <code>hdfs namenode -format</code></li>
+                    <li>Restart: <code>start-dfs.sh</code></li>
+                </ol>
+            </div>
+
+            <div class="step"
+                style="border-left: 5px solid var(--accent); background: #f0f7ff; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: var(--accent);">🔑 Issue: Permission Denied (Public Key)</h3>
+                <p><strong>The Symptom:</strong> Hadoop asks for your password over and over when starting daemons.</p>
+                <p><strong>The Fix:</strong> Your SSH keys aren't authorized for <code>localhost</code>.</p>
+                <div class="code-block">
+                    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys<br>
+                    chmod 600 ~/.ssh/authorized_keys
+                </div>
+            </div>
+
+            <div class="quiz-container" style="background: #e7f3ef; border: 1px solid #27ae60;">
+                <h3 style="color: #27ae60; margin-top: 0;">✅ Pro-Tip for Students</h3>
+                <p>Always check the <strong>Logs</strong>! If a daemon fails to start, go to the <code>logs/</code>
+                    directory inside your Hadoop folder. The <code>.log</code> files will tell you exactly which line in
+                    your XML files has a typo.</p>
+            </div>
+        </div>
+
+        <div id="quiz" class="content">
+            <h2>Knowledge Check & Detailed Review</h2>
+            <p>Complete this 10-question assessment. After submitting, review the <strong>Explanations</strong> to
+                master the concepts.</p>
+
+            <div id="quiz-form">
+                <div class="quiz-container" data-q="1">
+                    <p class="question">1. In which file do you define the HDFS Replication Factor?</p>
+                    <label class="option"><input type="radio" name="q1" value="wrong"> core-site.xml</label>
+                    <label class="option"><input type="radio" name="q1" value="correct"> hdfs-site.xml</label>
+                    <label class="option"><input type="radio" name="q1" value="wrong"> mapred-site.xml</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> <code>hdfs-site.xml</code> handles HDFS-specific settings like
+                        replication and block size. <code>core-site.xml</code> is for common properties like the
+                        NameNode URI.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="2">
+                    <p class="question">2. Which daemon acts as the master for YARN?</p>
+                    <label class="option"><input type="radio" name="q2" value="wrong"> NameNode</label>
+                    <label class="option"><input type="radio" name="q2" value="correct"> ResourceManager</label>
+                    <label class="option"><input type="radio" name="q2" value="wrong"> NodeManager</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> ResourceManager manages cluster resources. NameNode is the master
+                        for HDFS (storage), not YARN (processing).
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="3">
+                    <p class="question">3. What is the default block size in Hadoop 3.x?</p>
+                    <label class="option"><input type="radio" name="q3" value="wrong"> 64 MB</label>
+                    <label class="option"><input type="radio" name="q3" value="correct"> 128 MB</label>
+                    <label class="option"><input type="radio" name="q3" value="wrong"> 256 MB</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> Hadoop 1.x used 64MB, but modern Hadoop (2.x/3.x) uses 128MB to
+                        reduce the metadata overhead on the NameNode.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="4">
+                    <p class="question">4. Which command lists files in the HDFS root directory?</p>
+                    <label class="option"><input type="radio" name="q4" value="correct"> hdfs dfs -ls /</label>
+                    <label class="option"><input type="radio" name="q4" value="wrong"> ls -la /</label>
+                    <label class="option"><input type="radio" name="q4" value="wrong"> hadoop -list /</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> <code>hdfs dfs</code> is the standard command for interacting with
+                        HDFS. <code>ls -la</code> only works on the local Linux file system.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="5">
+                    <p class="question">5. What happens if the NameNode fails in a standard setup?</p>
+                    <label class="option"><input type="radio" name="q5" value="wrong"> DataNodes take over</label>
+                    <label class="option"><input type="radio" name="q5" value="correct"> The cluster becomes
+                        unreachable</label>
+                    <label class="option"><input type="radio" name="q5" value="wrong"> Data is automatically
+                        deleted</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> The NameNode is a "Single Point of Failure." Without its metadata,
+                        the cluster cannot locate any data blocks.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="6">
+                    <p class="question">6. Which tool is used to monitor Hadoop daemons in the terminal?</p>
+                    <label class="option"><input type="radio" name="q6" value="correct"> jps</label>
+                    <label class="option"><input type="radio" name="q6" value="wrong"> top</label>
+                    <label class="option"><input type="radio" name="q6" value="wrong"> ps -ef</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> <code>jps</code> (Java Virtual Machine Process Status Tool)
+                        specifically lists Hadoop's Java-based daemons.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="7">
+                    <p class="question">7. What is the port for the HDFS NameNode Web UI in Hadoop 3.x?</p>
+                    <label class="option"><input type="radio" name="q7" value="wrong"> 50070</label>
+                    <label class="option"><input type="radio" name="q7" value="correct"> 9870</label>
+                    <label class="option"><input type="radio" name="q7" value="wrong"> 8088</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> Hadoop 3 changed the default port from 50070 to 9870. Port 8088 is
+                        used for the YARN ResourceManager UI.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="8">
+                    <p class="question">8. "Heartbeats" are sent from:</p>
+                    <label class="option"><input type="radio" name="q8" value="wrong"> NameNode to DataNode</label>
+                    <label class="option"><input type="radio" name="q8" value="correct"> DataNode to NameNode</label>
+                    <label class="option"><input type="radio" name="q8" value="wrong"> User to NameNode</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> DataNodes send heartbeats every 3 seconds to tell the NameNode
+                        they are still alive and functional.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="9">
+                    <p class="question">9. Which phase comes first in MapReduce?</p>
+                    <label class="option"><input type="radio" name="q9" value="correct"> Map</label>
+                    <label class="option"><input type="radio" name="q9" value="wrong"> Reduce</label>
+                    <label class="option"><input type="radio" name="q9" value="wrong"> Shuffle</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> The 'Map' phase filters and sorts data into key-value pairs before
+                        the 'Reduce' phase aggregates them.
+                    </div>
+                </div>
+
+                <div class="quiz-container" data-q="10">
+                    <p class="question">10. What is "Commodity Hardware" in Hadoop terms?</p>
+                    <label class="option"><input type="radio" name="q10" value="wrong"> Expensive supercomputers</label>
+                    <label class="option"><input type="radio" name="q10" value="correct"> Low-cost, standard
+                        servers</label>
+                    <label class="option"><input type="radio" name="q10" value="wrong"> Specialized GPU clusters</label>
+                    <div class="explanation"
+                        style="display:none; color:#555; font-size:0.9em; margin-top:10px; padding:10px; background:#e9ecef;">
+                        <strong>Explanation:</strong> Hadoop is designed to run on a cluster of cheap, standard
+                        computers rather than one single expensive mainframe.
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center;">
+                <button class="btn-check" id="submit-quiz" onclick="checkQuiz()">Submit Assessment</button>
+                <div id="quiz-feedback" style="margin-top: 15px; font-weight: bold; font-size: 1.2em;"></div>
+            </div>
+        </div>
+
+        <div id="sim" class="content">
+    <h2>HDFS & MapReduce Interactive Simulator</h2>
+    <p>Visualize how Hadoop stores data and how MapReduce processes Web Logs into meaningful counts.</p>
+
+    <div style="background: #1e1e1e; color: #00ff41; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; height: 180px; overflow-y: auto; margin-bottom: 20px; border: 2px solid #333;" id="console">
+        > [SYSTEM READY] Cluster Online. Awaiting Task...
+    </div>
+
+    <div style="display: flex; justify-content: space-around; margin-bottom: 25px;">
+        <div id="node1" style="width: 100px; border: 2px solid #2c3e50; background: #27ae60; color: white; text-align: center; border-radius: 8px; padding: 10px;">
+            <i class="icon">🖥️</i><br><strong>NameNode</strong><br><small id="n1-status">ACTIVE</small>
+        </div>
+        <div id="node2" style="width: 100px; border: 2px solid #2c3e50; background: #27ae60; color: white; text-align: center; border-radius: 8px; padding: 10px;">
+            <i class="icon">💾</i><br><strong>DataNode 1</strong><br><small id="n2-status">ACTIVE</small>
+        </div>
+        <div id="node3" style="width: 100px; border: 2px solid #2c3e50; background: #27ae60; color: white; text-align: center; border-radius: 8px; padding: 10px;">
+            <i class="icon">💾</i><br><strong>DataNode 2</strong><br><small id="n3-status">ACTIVE</small>
+        </div>
+    </div>
+
+    <div style="text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <button class="btn-check" onclick="simUpload()">1. Store Logs (HDFS)</button>
+        <button class="btn-check" style="background: #8e44ad;" onclick="runMapReduce()">2. Run MapReduce Job</button>
+        <button class="btn-check" style="background: #e67e22;" onclick="simFail()">Simulate Disk Failure</button>
+        <button class="btn-check" style="background: #c0392b;" onclick="simReset()">Reset Lab</button>
+    </div>
+</div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function updateConsole(msg) {
+            const con = document.getElementById('console');
+            con.innerHTML += `<br>> ${msg}`;
+            con.scrollTop = con.scrollHeight;
+        }
+
+        function simUpload() {
+            updateConsole("Splitting 'weblog.txt' into 128MB blocks...");
+            setTimeout(() => {
+                updateConsole("Block 1 -> Sent to DataNode 1");
+                updateConsole("Block 1 (Replica) -> Sent to DataNode 2");
+                updateConsole("Update NameNode metadata: SUCCESS");
+            }, 1000);
+        }
+
+        function simFail() {
+            updateConsole("⚠️ WARNING: DataNode 1 has stopped responding!");
+            document.getElementById('node2').style.background = "#e74c3c";
+            document.getElementById('n2-status').innerText = "OFFLINE";
+
+            setTimeout(() => {
+                updateConsole("NameNode detecting failure...");
+                updateConsole("Re-replicating missing blocks from DataNode 2... DONE");
+                updateConsole("✅ Cluster Status: Healthy (Self-Healed)");
+            }, 1500);
+        }
+
+        function runMapReduce() {
+    updateConsole("--- INITIALIZING MAPREDUCE JOB: 'WebLogAnalyzer' ---");
+    
+    setTimeout(() => {
+        updateConsole("STEP 1 [SPLITTING]: Input data divided into logical InputSplits.");
+    }, 1000);
+
+    setTimeout(() => {
+        updateConsole("STEP 2 [MAPPING]: Reading lines... Extracting Status Codes (200, 404, 500).");
+        updateConsole("  -> Node 1: Processed 50,000 lines.");
+        updateConsole("  -> Node 2: Processed 52,400 lines.");
+    }, 2500);
+
+    setTimeout(() => {
+        updateConsole("STEP 3 [SHUFFLE & SORT]: Transferring intermediate data between nodes...");
+        document.getElementById('node2').style.opacity = "0.5";
+        document.getElementById('node3').style.opacity = "0.5";
+    }, 4000);
+
+    setTimeout(() => {
+        updateConsole("STEP 4 [REDUCING]: Aggregating values for each key...");
+        updateConsole("  - Total 200 (Success): 98,200");
+        updateConsole("  - Total 404 (Not Found): 4,100");
+        document.getElementById('node2').style.opacity = "1";
+        document.getElementById('node3').style.opacity = "1";
+    }, 5500);
+
+    setTimeout(() => {
+        updateConsole("--- JOB COMPLETED SUCCESSFULLY. Output saved to /user/output ---");
+        updateConsole("✅ MapReduce Execution Finished in 5.5s (Simulated)");
+    }, 6500);
+}
+
+// Ensure the helper is there
+function updateConsole(msg) {
+    const con = document.getElementById('console');
+    con.innerHTML += `<br>> ${msg}`;
+    con.scrollTop = con.scrollHeight;
+}
+
+        function simReset() {
+            location.reload(); // Quickest way to reset the sim state
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const totalQuestions = 10;
+
+            // Show all explanations
+            document.querySelectorAll('.explanation').forEach(el => {
+                el.style.display = 'block';
+            });
+
+            // Loop through 10 questions
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const container = document.querySelector(`.quiz-container[data-q="${i}"]`);
+
+                if (selected) {
+                    if (selected.value === "correct") {
+                        score++;
+                        container.style.borderLeft = "5px solid #27ae60"; // Green for right
+                    } else {
+                        container.style.borderLeft = "5px solid #e74c3c"; // Red for wrong
+                    }
+                } else {
+                    container.style.borderLeft = "5px solid #f1c40f"; // Yellow for skipped
+                }
+            }
+
+            const feedback = document.getElementById('quiz-feedback');
+            const percentage = (score / totalQuestions) * 100;
+
+            let message = score === 10 ? "Perfect Score! You are a Hadoop Expert! 🏆" :
+                score >= 7 ? "Great job! You have a strong understanding. 👍" :
+                    "Review the explanations below to improve your score. 📚";
+
+            feedback.innerHTML = `Final Score: ${score}/${totalQuestions} (${percentage}%)<br>${message}`;
+            feedback.style.color = score >= 7 ? "#27ae60" : "#e74c3c";
+
+            // Scroll to the top of the quiz feedback
+            feedback.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+
+    <footer>
+        <div class="footer-content">
+            <h3>Arpan Maurya & Gargi Badhe</h3>
+            <p><strong> Hadoop Cluster Deployment</strong></p>
+            <p>Semester VIII — Honours Degree Programme in Next-Gen Data Analytics</p>
+            <div class="badge">Virtual Lab Edition 2026</div>
+            <p style="font-size: 0.7em; margin-top: 15px; opacity: 0.6;">
+                Generated for Academic Submission | Last Session: <span id="last-sync"></span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Update the footer timestamp automatically
+        document.getElementById('last-sync').textContent = new Date().toLocaleString();
+    </script>
+
+</body>
+
+</html>
